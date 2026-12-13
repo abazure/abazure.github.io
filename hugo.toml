@@ -2,12 +2,11 @@ baseURL = 'https://abazure.github.io/'
 title = 'Abazure.dev'
 theme = 'chicago7'
 
-# Situs berbahasa Indonesia
-defaultContentLanguage = 'id'
+defaultContentLanguage = 'en'
 
-[languages.id]
-  locale = 'id-ID'
-  label = 'Indonesia'
+[languages.en]
+  locale = 'en-US'
+  label = 'English'
   weight = 1
 
 pagination.pagerSize = 10
@@ -22,7 +21,7 @@ pagination.pagerSize = 10
     style = 'bw'
 
 # ---------------------------------------------------------
-# MENU NAVIGASI
+# NAVIGATION MENU
 # ---------------------------------------------------------
 [menu]
   [[menu.header]]
@@ -46,12 +45,12 @@ pagination.pagerSize = 10
     weight = 40
 
 # ---------------------------------------------------------
-# PARAMETER SITUS
+# SITE PARAMETERS
 # ---------------------------------------------------------
 [params]
   author = 'Roni Ragil Iman Khoirul'
-  subtitle = 'Sederet catatan, ide, dan refleksi di tiap langkah kaki.'
-  keywords = 'linux, sysadmin, catatan, teknologi'
+  subtitle = 'Notes, ideas, and reflections from every step along the way.'
+  keywords = 'linux, sysadmin, notes, technology'
   logo = 'logo.png'
   favicon = 'favicon/favicon.ico'
 

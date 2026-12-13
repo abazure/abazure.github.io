@@ -1,64 +1,68 @@
 ---
-title: "Cerita MongoDB-ku yang Mati Sendiri Setelah 30 Detik"
+title: "The Story of My MongoDB That Died by Itself After 30 Seconds"
 date: 2026-07-03
-tags: ["mongodb", "podman", "linux", "cerita"]
-description: "Pengalaman saya menelusuri kenapa container MongoDB 8 selalu mati setelah 30 detik, sampai akhirnya ketemu penyebab tak terduga di level CPU. Ternyata solusinya cuma satu baris."
+tags: ["mongodb", "podman", "linux", "story"]
+description: "How I traced why a MongoDB 8 container always died after 30 seconds, until I found an unexpected cause down at the CPU level. The fix turned out to be a single line."
+aliases: ["/posts/cerita-mongodb-ku-yang-mati-sendiri-setelah-30-detik/"]
 ---
 
-## Awal Mula
+## How It Started
 
-Sore itu saya mau belajar database NoSQL yaitu MongoDB. Biasanya saya selalu prefer untuk menjalankan _service_ untuk _development local_ menggunakan _container_. Saya buat konfigurasi compose.yaml sederhana dan ketik `podman compose up -d`, cek dengan `podman ps`,
-dan muncul tulisan **Up**. Lega. Saya pikir beres.
+That afternoon I wanted to learn a NoSQL database, MongoDB. I always prefer to run a _service_ for _local development_ in a _container_. I wrote a simple compose.yaml, typed `podman compose up -d`, checked with `podman ps`,
+and there it was: **Up**. Relief. I thought I was done.
 
-Tapi pas mau dipakai, koneksinya gagal. Saya cek lagi... container-nya sudah
-**Exited**. Padahal tadi hidup. Saya coba nyalakan ulang hidup 30 detik, lalu
-mati lagi. Saya ulangi sekali lagi, hasilnya sama persis. Selalu mati di detik
-ke-30, seperti ada timer yang diam-diam menghitung mundur.
+But when I went to use it, the connection failed. I checked again... the
+container had already **Exited**. It had just been alive. I started it again, it
+lived for 30 seconds, then died. I tried once more and got exactly the same
+result. It always died at the 30-second mark, as if a timer were quietly counting
+down.
 
-Di titik ini saya mulai penasaran. Bukan cuma kesal penasaran. Kok bisa
-sesuatu mati begitu rapi dan teratur?
+At this point I got curious. Not just annoyed, curious. How could something die
+so neatly and regularly?
 
-## Petunjuk Pertama: Angka di Belakang "Exited"
+## First Clue: The Number After "Exited"
 
-Saya perhatikan lebih teliti status container-nya:
+I looked more closely at the container status:
 
 ```bash
 podman ps -a
 # mongo_mongodb_1   Exited (139)   docker.io/library/mongo:8
 ```
 
-Ada angka **139** di situ. Ternyata angka ini bukan sembarang angka. Di Linux,
-kalau sebuah program mati karena "ditembak" oleh sinyal, kodenya adalah
-`128 + nomor sinyal`. Jadi `139 - 128 = 11`, dan sinyal nomor 11 itu namanya
-**SIGSEGV** alias program-nya *crash* karena mengakses memori yang tidak boleh.
+There is a **139** there. It turns out this is not a random number. In Linux, if a
+program dies because it was "shot" by a signal, its exit code is
+`128 + signal number`. So `139 - 128 = 11`, and signal 11 is **SIGSEGV**: the
+program *crashed* because it accessed memory it was not allowed to.
 
-> Program selesai normal → exit code 0-127<br>
-> Program mati karena sinyal → exit code 128 + nomor sinyal
+> Program finishes normally → exit code 0-127<br>
+> Program killed by a signal → exit code 128 + signal number
 
-Ini bikin saya sedikit tenang, karena artinya bukan salah ketik password atau
-salah tulis compose. MongoDB-nya benar-benar *crash*. Pertanyaannya sekarang:
-kenapa?
+This calmed me a little, because it meant it was not a mistyped password or a
+mistake in the compose file. MongoDB really was *crashing*. The question now:
+why?
 
-## Log-nya Malah Terlihat Baik-Baik Saja
+## The Logs Looked Perfectly Fine
 
-Biasanya kalau ada masalah, saya langsung baca log. Tapi kali ini justru
-membingungkan, karena log-nya kelihatan **normal**:
+Usually when something is wrong, I go straight to the logs. This time they only
+confused me, because they looked **normal**:
 
 ```text
 "msg":"mongod startup complete"
 "msg":"Waiting for connections","attr":{"port":27017}
 ```
 
-MongoDB berhasil menyala, siap menerima koneksi, dan... tidak ada satu pun pesan
-error.
+MongoDB started successfully, was ready to accept connections, and... not a single
+error message.
 
-Dari sini saya belajar satu hal: kalau sebuah service mati tetapi log-nya bersih, bisa jadi prosesnya crash sebelum aplikasi sempat menuliskan pesan error. Artinya, saya harus mencari petunjuk di tempat lain.
+This taught me something: if a service dies but its logs are clean, the process
+may be crashing before the application gets a chance to write an error. So I had
+to look for clues somewhere else.
 
-## Bertanya ke Sistem Operasi
+## Asking the Operating System
 
-Kalau MongoDB tidak sempat menulis surat wasiatnya, mungkin sistem operasi
-mencatatnya. Di Linux ada perintah `coredumpctl` yang menyimpan daftar program
-yang *crash*. Saya coba:
+If MongoDB did not have time to write its last will, maybe the operating system
+recorded it. Linux has `coredumpctl`, which keeps a list of programs that have
+*crashed*. I tried it:
 
 ```bash
 coredumpctl list
@@ -67,20 +71,18 @@ coredumpctl list
 # ... SIGSEGV  /usr/bin/mongod
 ```
 
-Deretan `SIGSEGV` tersebut menunjukkan bahwa mongod berulang kali mengalami
-crash satu entri untuk setiap kali saya mencoba menjalankan ulang
-container.
+That row of `SIGSEGV` entries showed that mongod had crashed again and again, one
+entry for every time I tried to restart the container.
 
-Setelah ditelusuri lebih jauh, ternyata yang crash bukan proses utama
-MongoDB, melainkan sebuah proses latar belakang yang mulai berjalan sekitar
-30 detik setelah startup. Inilah yang menjelaskan kenapa container selalu
-berhenti secara konsisten beberapa saat setelah berhasil menyala.
+Digging further, it turned out that what crashed was not MongoDB's main process
+but a background process that starts running about 30 seconds after startup. That
+explained why the container consistently stopped shortly after coming up.
 
-## Menebak? Tidak. Saya Coba Buktikan
+## Guess? No. I Tried to Prove It
 
-Saya sempat curiga: jangan-jangan ini khusus MongoDB versi 8? Daripada menebak,
-saya putuskan untuk mengujinya langsung. Saya jalankan **MongoDB versi 7** dengan
-pengaturan yang sama persis, lalu saya tunggu.
+I began to wonder: could this be specific to MongoDB 8? Rather than guess, I
+decided to test it directly. I ran **MongoDB 7** with exactly the same settings
+and waited.
 
 ```bash
 podman run -d --name mongo_test \
@@ -89,39 +91,47 @@ podman run -d --name mongo_test \
   docker.io/mongo:7
 ```
 
-Saya tunggu 30 detik... masih hidup. 50 detik... masih hidup. **MongoDB 7 aman.**
-Sementara MongoDB 8 selalu mati. Berarti masalahnya memang khusus di MongoDB 8 di
-komputer saya ini bukan di compose, bukan di data.
+I waited 30 seconds... still alive. 50 seconds... still alive. **MongoDB 7 was
+fine.** MongoDB 8 always died. So the problem really was specific to MongoDB 8 on
+my computer, not the compose file and not the data.
 
-Momen ini penting buat saya: dengan mengubah **satu hal saja** (versinya) dan
-melihat bedanya, saya jadi tahu persis di mana masalahnya. Jauh lebih pasti
-daripada sekadar menduga-duga.
+This moment mattered to me: by changing **just one thing** (the version) and
+seeing the difference, I knew exactly where the problem was. Far more certain than
+guessing.
 
-## Ternyata Masalahnya di CPU
+## The Problem Was in the CPU
 
-Nah, ini bagian yang paling tak terduga. Kenapa program yang sama bisa jalan di
-komputer lain tapi *crash* di komputer saya? Jawabannya ada di **prosesor** dan
-kernel Linux yang saya pakai (saya pakai CachyOS yang memang versinya baru banget).
+This was the most unexpected part. Why would the same program run on other
+computers but *crash* on mine? The answer was in the **processor** and the Linux
+kernel I use (I use CachyOS, which is very new).
 
-> **Sebentar, apa itu CachyOS?** Buat yang belum tahu, CachyOS adalah sistem
-> operasi Linux (turunan Arch Linux) yang fokus pada **kecepatan**. Yang bikin
-> beda, CachyOS memakai kernel dan program-program versi paling baru, sering kali
-> dengan fitur-fitur eksperimental yang belum ada di Linux "biasa" seperti Ubuntu.
-> Enaknya: performanya kencang dan selalu terdepan. Konsekuensinya: kadang muncul
-> masalah aneh seperti yang saya alami ini karena fitur barunya (dalam kasus ini
-> Shadow Stack) belum tentu cocok dengan semua program lama. Jadi wajar kalau
-> pengguna distro yang lebih "stabil" mungkin tidak pernah mengalami crash ini.
+> **Wait, what is CachyOS?** If you have not heard of it, CachyOS is a Linux
+> operating system (based on Arch Linux) focused on **speed**. What sets it apart
+> is that it ships very recent kernels and programs, often with experimental
+> features not yet found in "ordinary" Linux such as Ubuntu. The upside: it is
+> fast and always on the leading edge. The downside: sometimes you hit odd
+> problems like mine, because a new feature (here, Shadow Stack) does not
+> necessarily get along with every older program. So users of more "stable"
+> distros may never see this crash.
 
-Setelah ditelusuri lebih jauh, ternyata penyebabnya bukan berasal dari MongoDB itu sendiri, melainkan dari fitur keamanan prosesor Intel yang diaktifkan oleh kernel Linux, yaitu **Shadow Stack**.
+After more digging, the cause turned out not to be MongoDB itself, but an Intel
+processor security feature enabled by the Linux kernel: **Shadow Stack**.
 
-Secara sederhana, **Shadow Stack** bekerja seperti lapisan pemeriksaan tambahan untuk memastikan sebuah program benar-benar kembali ke jalur eksekusi yang semestinya setelah sebuah fungsi selesai dijalankan. Jika ada ketidaksesuaian, prosesor akan menganggapnya sebagai perilaku yang mencurigakan dan langsung menghentikan program demi keamanan.
+Put simply, **Shadow Stack** works as an extra layer of checking to make sure a
+program really returns to the correct execution path after a function finishes. If
+there is a mismatch, the processor treats it as suspicious behavior and stops the
+program immediately for safety.
 
-Pada kasus ini, MongoDB 8 ternyata menggunakan mekanisme tertentu yang tidak sepenuhnya sesuai dengan ekspektasi **Shadow Stack**. Akibatnya, prosesor menganggap perilaku tersebut mencurigakan dan menghentikan proses mongod, yang kemudian terlihat sebagai crash. MongoDB 7 tidak memicu pemeriksaan ini, sehingga dapat berjalan tanpa masalah pada sistem yang sama.
-## Solusinya Cuma Satu Baris
+In this case, MongoDB 8 uses a certain mechanism that does not fully match what
+**Shadow Stack** expects. As a result, the processor considered it suspicious and
+stopped the mongod process, which then showed up as a crash. MongoDB 7 does not
+trigger this check, so it runs without trouble on the same system.
 
-Yang bikin lega, fitur **Shadow Stack** ini bisa dimatikan **khusus untuk MongoDB
-saja**, tanpa perlu mengutak-atik kernel atau mengorbankan keamanan program lain.
-Saya cukup menambahkan satu baris di compose:
+## The Fix Is Just One Line
+
+The relief: **Shadow Stack** can be turned off **for MongoDB only**, without
+touching the kernel or sacrificing the security of other programs. I just added
+one line to the compose file:
 
 ```yaml
 services:
@@ -130,7 +140,7 @@ services:
     environment:
       MONGO_INITDB_ROOT_USERNAME: roni
       MONGO_INITDB_ROOT_PASSWORD: abazure
-      GLIBC_TUNABLES: glibc.cpu.hwcaps=-SHSTK   # baris penyelamat
+      GLIBC_TUNABLES: glibc.cpu.hwcaps=-SHSTK   # the lifesaver line
     volumes:
       - mongodb_data:/data/db
 
@@ -138,13 +148,12 @@ volumes:
   mongodb_data:
 ```
 
-Baris `GLIBC_TUNABLES: glibc.cpu.hwcaps=-SHSTK` ini pada dasarnya bilang ke
-MongoDB: "sudah, abaikan saja pengecekan Shadow Stack itu". Ibaratnya saya kasih
-kartu akses khusus ke satu tamu tepercaya, sementara tamu lain tetap diperiksa
-seperti biasa.
+The line `GLIBC_TUNABLES: glibc.cpu.hwcaps=-SHSTK` basically tells MongoDB:
+"never mind, just skip that Shadow Stack check". It is like giving one trusted
+guest a special access card while everyone else is still checked as usual.
 
-Setelah saya jalankan ulang, container-nya bertahan lebih dari satu menit lewat
-jauh dari batas 30 detik yang biasanya. Saya tes koneksinya:
+After restarting, the container stayed up for more than a minute, well past the
+usual 30-second limit. I tested the connection:
 
 ```bash
 podman exec mongo_mongodb_1 mongosh -u roni -p abazure \
@@ -152,19 +161,19 @@ podman exec mongo_mongodb_1 mongosh -u roni -p abazure \
 # 1
 ```
 
-Angka `1` muncul. Artinya MongoDB benar-benar hidup dan bisa dipakai. Akhirnya.
+A `1` appeared. MongoDB was truly alive and usable. Finally.
 
-## Penutup
+## Closing
 
-Yang paling saya ingat dari pengalaman ini: **gejalanya sering menipu.** Saya
-sempat curiga compose saya salah, curiga password saya keliru, curiga datanya
-rusak padahal semuanya baik-baik saja. Masalah sebenarnya ada di tempat yang
-bahkan tidak saya sangka, jauh di bawah, di antara MongoDB dan prosesor.
+What I remember most from this experience: **symptoms often mislead.** I suspected
+my compose file was wrong, my password was wrong, my data was corrupted, when all
+of them were fine. The real problem was somewhere I never expected, far down
+between MongoDB and the processor.
 
-Kuncinya ternyata bukan menebak, tapi mengikuti jejak satu per satu: dari angka
-139, ke catatan *crash* di sistem, lalu membuktikan lewat percobaan. Pelan tapi
-pasti. Dan pada akhirnya, masalah yang tadinya bikin frustrasi ternyata bisa
-selesai cukup dengan satu baris asal saya mau memahaminya sampai ke akar.
+The key was not guessing but following the trail one step at a time: from the
+number 139, to the *crash* records on the system, then proving it by experiment.
+Slow but sure. And in the end, a problem that had been so frustrating could be
+solved with one line, as long as I was willing to understand it down to the root.
 
-Buat saya, itu justru bagian paling menyenangkan dari ngoprek: bukan sekadar
-memperbaiki, tapi jadi benar-benar mengerti apa yang terjadi.
+For me, that is the most enjoyable part of tinkering: not just fixing something,
+but truly understanding what happened.

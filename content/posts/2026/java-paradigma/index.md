@@ -1,33 +1,33 @@
 ---
-title: "Paradigma Pemrograman yang Didukung Java"
+title: "Programming Paradigms Supported by Java"
 date: 2026-06-23
 tags: ["java", "programming"]
-description: "Java bukan cuma bahasa berorientasi objek. Kenali enam paradigma pemrograman yang didukung Java, lengkap dengan contoh sederhana."
+description: "Java is more than just an object-oriented language. Get to know six programming paradigms Java supports, with simple examples."
+aliases: ["/posts/paradigma-pemrograman-yang-didukung-java/"]
 ---
 
-## Pendahuluan
+## Introduction
 
-Saat orang mendengar kata **Java**, biasanya yang langsung terbayang adalah
-*Object-Oriented Programming* (OOP). Padahal, Java sebenarnya adalah bahasa yang
-bersifat **multi-paradigma**, artinya Java mendukung beberapa gaya menulis
-program sekaligus.
+When people hear the word **Java**, the first thing that usually comes to mind is
+*Object-Oriented Programming* (OOP). In fact, Java is a **multi-paradigm**
+language, meaning it supports several styles of writing programs at once.
 
-**Paradigma pemrograman** sendiri adalah "cara pandang" atau gaya dalam menyusun
-sebuah program. Sama seperti memasak: ada yang suka mengikuti resep langkah demi
-langkah, ada yang lebih suka menyiapkan bahan dalam wadah-wadah rapi terlebih
-dahulu. Tujuannya sama (masakan jadi), tapi pendekatannya berbeda.
+A **programming paradigm** is a "point of view" or style for structuring a
+program. It is like cooking: some people follow a recipe step by step, while
+others prefer to prepare all the ingredients in neat bowls first. The goal is the
+same (a finished dish), but the approach is different.
 
-Berikut enam paradigma yang didukung oleh Java.
+Here are six paradigms Java supports.
 
 ## 1. Object-Oriented Programming (OOP)
 
-Inilah paradigma utama Java. Di sini program dibangun dari **objek**, yaitu
-gabungan antara data dan perilaku. OOP punya empat pilar: *inheritance*
-(pewarisan), *encapsulation* (pembungkusan), dan *polymorphism* (perubahan bentuk)
+This is Java's main paradigm. Here a program is built from **objects**, which
+combine data and behavior. OOP has four pillars: *abstraction* (hiding detail),
+*inheritance*, *encapsulation* (wrapping), and *polymorphism* (taking many forms).
 
-> **Analogi:** Bayangkan sebuah cetakan kue (*class*) yang bisa dipakai membuat
-> banyak kue (*object*). Setiap kue punya bentuk sama, tapi bisa diberi rasa
-> berbeda.
+> **Analogy:** Imagine a cake mold (*class*) that can be used to make many cakes
+> (*objects*). Every cake has the same shape, but each can have a different
+> flavor.
 
 ```java
 class Animal {
@@ -36,7 +36,7 @@ class Animal {
     }
 }
 
-class Cat extends Animal {   // pewarisan
+class Cat extends Animal {   // inheritance
     @Override
     void makeSound() {
         System.out.println("Meow!");
@@ -46,29 +46,29 @@ class Cat extends Animal {   // pewarisan
 
 ## 2. Imperative Programming
 
-Pada paradigma **imperatif**, kita memberi tahu komputer **langkah demi langkah**
-apa yang harus dilakukan untuk mengubah keadaan (*state*) program. Biasanya
-menggunakan perintah seperti perulangan dan percabangan.
+In the **imperative** paradigm, we tell the computer **step by step** what to do
+to change the program's *state*. It usually relies on statements such as loops
+and conditionals.
 
-> **Analogi:** Seperti memberi instruksi ke seseorang: "ambil gelas, isi air,
-> lalu minum."
+> **Analogy:** Like giving someone instructions: "take a glass, fill it with
+> water, then drink."
 
 ```java
 int total = 0;
 for (int i = 1; i <= 5; i++) {
-    total = total + i;   // mengubah nilai 'total' langkah demi langkah
+    total = total + i;   // change the value of 'total' step by step
 }
 System.out.println(total); // 15
 ```
 
 ## 3. Procedural Programming
 
-Paradigma **prosedural** adalah bagian dari gaya imperatif, tapi kodenya
-dikelompokkan ke dalam **prosedur** atau **fungsi/metode**. Fungsi-fungsi inilah
-yang mengolah data dan mengatur alur program.
+The **procedural** paradigm is part of the imperative style, but the code is
+grouped into **procedures** or **functions/methods**. These functions process the
+data and control the program flow.
 
-> **Analogi:** Daripada menulis satu resep panjang, kita memecahnya menjadi
-> beberapa langkah bernama, misalnya _function_ `add()`.
+> **Analogy:** Instead of writing one long recipe, we break it into several named
+> steps, for example an `add()` _function_.
 
 ```java
 static int add(int a, int b) {
@@ -82,14 +82,14 @@ public static void main(String[] args) {
 
 ## 4. Concurrent Programming
 
-Java punya dukungan bawaan untuk **pemrograman konkuren**, yaitu menjalankan
-beberapa tugas **secara bersamaan** (*multithreading*). Ini berguna agar program
-tetap responsif, misalnya mengunduh file sambil tetap bisa diklik.
+Java has built-in support for **concurrent programming**, which means running
+several tasks **at the same time** (*multithreading*). This keeps a program
+responsive, for example downloading a file while the UI stays clickable.
 
-Java menyediakan banyak alat untuk ini lewat paket `java.util.concurrent`.
+Java provides many tools for this in the `java.util.concurrent` package.
 
-> **Analogi:** Seperti dapur dengan beberapa koki yang memasak berbagai pesanan
-> di waktu yang sama, bukan satu koki yang mengerjakan semuanya berurutan.
+> **Analogy:** Like a kitchen with several chefs cooking different orders at the
+> same time, instead of one chef doing everything in sequence.
 
 ```java
 Thread thread = new Thread(() -> {
@@ -100,19 +100,19 @@ thread.start();
 
 ## 5. Functional Programming
 
-Mulai **Java 8**, Java mendukung **pemrograman fungsional**. Di sini kita
-memperlakukan fungsi sebagai "warga kelas satu", bisa disimpan dan dioper seperti
-data biasa. Fiturnya antara lain *lambda expression*, *Stream API*, dan
-*functional interface*.
+Since **Java 8**, Java has supported **functional programming**. Here we treat
+functions as "first-class citizens" that can be stored and passed around like
+ordinary data. The features include *lambda expressions*, the *Stream API*, and
+*functional interfaces*.
 
-> **Analogi:** Seperti memberi resep ke mesin otomatis, lalu mesin itu yang
-> mengolah daftar bahan tanpa kita perlu mengatur perulangan secara manual.
+> **Analogy:** Like handing a recipe to an automatic machine that then processes
+> the list of ingredients without us managing the loop by hand.
 
 ```java
 List<Integer> numbers = List.of(1, 2, 3, 4, 5);
 
 int evenSum = numbers.stream()
-        .filter(n -> n % 2 == 0)   // ambil yang genap
+        .filter(n -> n % 2 == 0)   // keep the even ones
         .mapToInt(n -> n)
         .sum();
 
@@ -121,37 +121,37 @@ System.out.println(evenSum); // 6
 
 ## 6. Generic Programming
 
-Dengan **generics**, Java memungkinkan kita membuat *class* dan metode yang bisa
-bekerja dengan **berbagai tipe data** secara aman. Tujuannya agar kode bisa
-dipakai ulang tanpa mengorbankan keamanan tipe (*type safety*).
+With **generics**, Java lets us write classes and methods that work safely with
+**many data types**. The goal is reusable code without giving up *type safety*.
 
-> **Analogi:** Seperti kotak penyimpanan yang bisa diberi label "khusus buku" atau
-> "khusus sepatu". Isinya beda, tapi kotaknya sama dan kita tidak akan salah taruh.
+> **Analogy:** Like a storage box that can be labeled "books only" or "shoes
+> only". The contents differ, but the box is the same and we will not put things
+> in the wrong one.
 
 ```java
-List<String> names = new ArrayList<>();   // hanya boleh String
+List<String> names = new ArrayList<>();   // Strings only
 names.add("Alice");
-// names.add(123);  // <- ditolak saat kompilasi, aman!
+// names.add(123);  // <- rejected at compile time, safe!
 ```
 
-## Ringkasan
+## Summary
 
-| Paradigma | Inti Ide |
+| Paradigm | Core Idea |
 |---|---|
-| **OOP** | Program dibangun dari objek (data + perilaku) |
-| **Imperative** | Perintah langkah demi langkah untuk mengubah *state* |
-| **Procedural** | Kode dikelompokkan dalam fungsi/prosedur |
-| **Concurrent** | Menjalankan banyak tugas secara bersamaan |
-| **Functional** | Fungsi sebagai data, pakai lambda & Stream |
-| **Generic** | Kode aman untuk berbagai tipe data |
+| **OOP** | Programs are built from objects (data + behavior) |
+| **Imperative** | Step-by-step commands that change *state* |
+| **Procedural** | Code grouped into functions/procedures |
+| **Concurrent** | Running many tasks at the same time |
+| **Functional** | Functions as data, using lambdas and Streams |
+| **Generic** | Type-safe code for many data types |
 
-## Kesimpulan
+## Conclusion
 
-Java sering dikenal sebagai bahasa OOP, padahal kemampuannya jauh lebih luas.
-Dengan mendukung enam paradigma sekaligus, yaitu OOP, imperatif, prosedural, konkuren,
-fungsional, dan generik, Java memberi kita kebebasan memilih gaya yang paling
-cocok untuk setiap masalah.
+Java is often known as an OOP language, but it can do far more than that. By
+supporting six paradigms at once (OOP, imperative, procedural, concurrent,
+functional, and generic), Java gives us the freedom to pick the style that best
+fits each problem.
 
-Memahami berbagai paradigma ini membuat kita menjadi *programmer* yang lebih
-fleksibel: tahu kapan harus memakai objek, kapan cukup dengan fungsi sederhana,
-dan kapan memanfaatkan kekuatan pemrograman fungsional.
+Understanding these paradigms makes us more flexible *programmers*: we know when
+to use objects, when a simple function is enough, and when to use the power of
+functional programming.

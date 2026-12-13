@@ -1,69 +1,70 @@
 ---
-title: "Mengenal Struktur Direktori Standar Linux"
+title: "Understanding the Standard Linux Directory Structure"
 date: 2026-05-07
 tags: ["linux", "sysadmin"]
 cover: "linuxdir.webp"
-description: "Linux menggunakan Filesystem Hierarchy Standard (FHS) sebagai standar struktur direktorinya"
+description: "Linux uses the Filesystem Hierarchy Standard (FHS) as the standard for its directory structure"
+aliases: ["/posts/mengenal-struktur-direktori-standar-linux/"]
 ---
 
-## Pendahuluan
-Saat pertama kali menggunakan Linux, banyak pengguna merasa bingung melihat banyaknya folder seperti `/bin`, `/etc`, `/usr`, atau `/var`. Berbeda dengan sistem operasi lain yang lebih sederhana, Linux memiliki struktur direktori yang sangat terorganisir dan memiliki aturan standar.
+## Introduction
+When first using Linux, many people are confused by all the folders such as `/bin`, `/etc`, `/usr`, or `/var`. Unlike other operating systems that look simpler, Linux has a highly organized directory structure with standard rules.
 
-Bayangkan jika semua barang di rumah diletakkan secara acak tanpa tempat khusus. Kita pasti akan kesulitan mencari pakaian, buku, atau alat tertentu. Linux juga bekerja dengan prinsip yang sama. Setiap file dan program ditempatkan pada lokasi yang memiliki fungsi tertentu agar sistem tetap rapi, mudah dikelola, dan konsisten.
+Imagine if everything in a house were placed at random with no dedicated spot. We would surely struggle to find clothes, books, or a particular tool. Linux works on the same principle. Every file and program is placed in a location with a specific purpose so the system stays tidy, manageable, and consistent.
 
-Untuk menjaga keteraturan tersebut, Linux menggunakan standar bernama *Filesystem Hierarchy Standard (FHS)*.
+To keep that order, Linux uses a standard called the *Filesystem Hierarchy Standard (FHS)*.
 
-## Apa Itu Filesystem Hierarchy Standard (FHS)?
-**Filesystem Hierarchy Standard (FHS)** adalah standar yang mengatur struktur direktori utama pada sistem operasi Linux dan UNIX.
+## What Is the Filesystem Hierarchy Standard (FHS)?
+The **Filesystem Hierarchy Standard (FHS)** is a standard that defines the main directory structure of Linux and UNIX operating systems.
 
-Standar ini awalnya dikelola oleh Free Standards Group, dan sekarang berada di bawah pengelolaan The Linux Foundation.
+It was originally maintained by the Free Standards Group, and is now managed by The Linux Foundation.
 
-Tujuan utama FHS adalah:
+The main goals of FHS are:
 
-- Membuat lokasi file mudah diprediksi
-- Memudahkan administrator sistem mengelola server
-- Membantu aplikasi mengetahui tempat penyimpanan file yang benar
-- Menjaga konsistensi antar distribusi Linux
+- Making file locations predictable
+- Making it easier for system administrators to manage servers
+- Helping applications know the correct place to store files
+- Keeping Linux distributions consistent with each other
 
-Sebagian besar distribusi Linux seperti Ubuntu, Debian, Fedora, Arch Linux, dan CentOS mengikuti standar ini, meskipun kadang terdapat sedikit perbedaan implementasi.
+Most Linux distributions such as Ubuntu, Debian, Fedora, Arch Linux, and CentOS follow this standard, although there are sometimes slight differences in implementation.
 
-## Struktur Direktori Utama Linux
-Berikut adalah direktori-direktori penting yang umum ditemukan pada sistem Linux.
+## Main Linux Directory Structure
+Here are the important directories commonly found on a Linux system.
 
-![Struktur Direktori Linux](image.webp)
+![Linux Directory Structure](image.webp)
 
-| Direktori | Fungsi |
+| Directory | Purpose |
 |---|---|
-| `/` | Root, direktori utama dari seluruh filesystem |
-| `/bin` | Binary penting untuk command dasar seperti `ls`, `cp`, `mv`, `rm` |
-| `/boot` | File yang dibutuhkan untuk proses booting seperti kernel dan GRUB |
-| `/dev` | File khusus untuk hardware/device |
-| `/etc` | File konfigurasi sistem |
-| `/home` | Home directory untuk user biasa |
-| `/lib` | Library penting yang dibutuhkan program di `/bin` dan `/sbin` |
-| `/lib64` | Library 64-bit untuk sistem yang mendukung aplikasi 64-bit |
-| `/media` | Mount point untuk media removable seperti USB atau CD/DVD |
-| `/mnt` | Mount point sementara untuk filesystem eksternal |
-| `/opt` | Lokasi software pihak ketiga yang terisolasi |
-| `/proc` | Filesystem virtual berisi informasi kernel dan process |
-| `/run` | Data runtime sejak sistem boot |
-| `/sys` | Pseudo-filesystem untuk device, driver, dan kernel module |
-| `/root` | Home directory milik superuser/root |
-| `/sbin` | Binary penting untuk administrasi sistem |
-| `/srv` | Data yang disediakan oleh service sistem seperti web atau FTP |
-| `/tmp` | Direktori file sementara |
-| `/usr` | Aplikasi multi-user, utility, dan library tambahan |
-| `/var` | Data yang sering berubah seperti log, cache, dan database |
+| `/` | Root, the top directory of the whole filesystem |
+| `/bin` | Essential binaries for basic commands such as `ls`, `cp`, `mv`, `rm` |
+| `/boot` | Files needed for booting, such as the kernel and GRUB |
+| `/dev` | Special files for hardware/devices |
+| `/etc` | System configuration files |
+| `/home` | Home directories for regular users |
+| `/lib` | Essential libraries needed by programs in `/bin` and `/sbin` |
+| `/lib64` | 64-bit libraries for systems that support 64-bit applications |
+| `/media` | Mount point for removable media such as USB drives or CD/DVD |
+| `/mnt` | Temporary mount point for external filesystems |
+| `/opt` | Location for isolated third-party software |
+| `/proc` | Virtual filesystem with kernel and process information |
+| `/run` | Runtime data since the system booted |
+| `/sys` | Pseudo-filesystem for devices, drivers, and kernel modules |
+| `/root` | Home directory of the superuser/root |
+| `/sbin` | Essential binaries for system administration |
+| `/srv` | Data served by system services such as web or FTP |
+| `/tmp` | Directory for temporary files |
+| `/usr` | Multi-user applications, utilities, and additional libraries |
+| `/var` | Frequently changing data such as logs, caches, and databases |
 
 
-## Kesimpulan
+## Conclusion
 
-Struktur direktori Linux dibuat agar sistem tetap terorganisir, konsisten, dan mudah dikelola.
+The Linux directory structure exists so the system stays organized, consistent, and easy to manage.
 
-Dengan memahami struktur direktori standar Linux:
+By understanding the standard Linux directory structure:
 
-- Administrator lebih mudah melakukan maintenance
-- Developer lebih mudah menentukan lokasi file aplikasi
-- User lebih mudah memahami sistem Linux
+- Administrators can do maintenance more easily
+- Developers can more easily decide where application files belong
+- Users can understand a Linux system more easily
 
-Filesystem Hierarchy Standard (FHS) menjadi fondasi penting yang menjaga konsistensi antar distribusi Linux sehingga sistem tetap mudah dipahami dan digunakan.
+The Filesystem Hierarchy Standard (FHS) is an important foundation that keeps Linux distributions consistent, so the system remains easy to understand and use.

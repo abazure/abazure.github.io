@@ -1,39 +1,40 @@
 ---
-title: "Ternyata Java Bukanlah Bahasa OOP Murni! Ini Buktinya"
+title: "Java Is Not a Pure OOP Language! Here Is the Proof"
 date: 2026-05-15
 tags: ["java", "oop"]
-description: "Java identik dengan OOP, tapi apakah ia benar-benar bahasa berorientasi objek murni? Jawabannya tidak. Ini alasannya dengan bahasa sederhana."
+description: "Java is synonymous with OOP, but is it really a pure object-oriented language? The answer is no. Here is why, in plain language."
+aliases: ["/posts/ternyata-java-bukanlah-bahasa-oop-murni-ini-buktinya/"]
 ---
 
-## Pendahuluan
+## Introduction
 
-Java sangat identik dengan **Object-Oriented Programming** (OOP). Tidak heran
-banyak yang mengira Java adalah bahasa berorientasi objek **murni** (*pure
-OOP*). Padahal kenyataannya: **Java bukan bahasa OOP murni.**
+Java is closely associated with **Object-Oriented Programming** (OOP). No wonder
+many people assume Java is a **pure** object-oriented language (*pure OOP*). The
+reality: **Java is not a pure OOP language.**
 
-Apa maksudnya "murni"? Sebuah bahasa disebut OOP murni jika **segala sesuatunya
-adalah objek**, bahkan angka sekalipun, dan semua operasi dilakukan lewat
-_method_ pada objek. Java tidak sepenuhnya seperti itu.
+What does "pure" mean? A language is called pure OOP if **everything is an
+object**, even numbers, and every operation happens through a _method_ on an
+object. Java is not entirely like that.
 
-Mari kita lihat alasan-alasannya.
+Let's look at the reasons.
 
-## 1. Ada Tipe Primitif yang Bukan Objek
+## 1. Primitive Types Are Not Objects
 
-Java punya **tipe primitif** seperti `int`, `boolean`, `char`, dan `double`.
-Nilai-nilai ini **bukan objek**, melainkan disimpan langsung sebagai data mentah,
-bukan sebagai instance dari sebuah *class*.
+Java has **primitive types** such as `int`, `boolean`, `char`, and `double`.
+These values are **not objects**. They are stored directly as raw data, not as
+instances of a class.
 
 ```java
-int number = 10;        // primitif, bukan objek
-Integer boxed = 20;     // objek (wrapper class)
+int number = 10;        // primitive, not an object
+Integer boxed = 20;     // object (wrapper class)
 ```
 
-## 2. Ada Anggota Statis (Static)
+## 2. Static Members
 
-Anggota `static` (variabel atau metode) **menempel pada class, bukan pada objek**.
-Artinya kita bisa memakainya **tanpa membuat objek** terlebih dahulu. Hal ini
-sedikit menyimpang dari ide OOP murni, di mana segala sesuatu seharusnya melalui
-objek.
+`static` members (variables or methods) **belong to the class, not to an
+object**. That means we can use them **without creating an object** first. This
+strays a little from the pure OOP idea, where everything should go through an
+object.
 
 ```java
 class MathUtil {
@@ -42,46 +43,46 @@ class MathUtil {
     }
 }
 
-MathUtil.square(5);   // dipanggil tanpa 'new MathUtil()'
+MathUtil.square(5);   // called without 'new MathUtil()'
 ```
 
-## 3. Ada Konstruksi Prosedural
+## 3. Procedural Constructs
 
-Java punya perintah seperti perulangan (`for`, `while`) dan percabangan (`if`,
-`switch`) yang bisa berdiri sendiri **di luar konteks objek**. Ini adalah ciri
-gaya **prosedural**, bukan murni objek.
+Java has statements such as loops (`for`, `while`) and conditionals (`if`,
+`switch`) that stand on their own, **outside any object context**. This is a
+trait of the **procedural** style, not of pure objects.
 
 ```java
 for (int i = 0; i < 3; i++) {
-    System.out.println(i);   // perulangan biasa, bukan lewat objek
+    System.out.println(i);   // a plain loop, not done through an object
 }
 ```
 
-## 4. Tidak Ada Pewarisan Banyak Class
+## 4. No Multiple Class Inheritance
 
-Java **tidak mengizinkan** sebuah *class* mewarisi dari lebih dari satu *class*
-sekaligus (untuk menghindari kebingungan seperti *diamond problem*). Sebagai
-gantinya, Java hanya membolehkan banyak pewarisan lewat **interface**.
-
-```java
-// class Child extends Parent1, Parent2 { }   // <- TIDAK diizinkan
-
-class Child extends Parent implements Skill1, Skill2 { }  // satu class + banyak interface
-```
-
-## 5. Operator Bawaan untuk Primitif
-
-Operasi pada tipe primitif memakai **operator bawaan** seperti `+`, `-`, dan `*`,
-bukan lewat pemanggilan metode pada objek. Di bahasa OOP murni, bahkan
-penjumlahan pun sebenarnya adalah "pesan" yang dikirim ke sebuah objek.
+Java **does not allow** a class to inherit from more than one class at once (to
+avoid confusion such as the *diamond problem*). Instead, Java only permits
+multiple inheritance through **interfaces**.
 
 ```java
-int sum = 3 + 4;     // pakai operator '+', bukan 3.add(4)
+// class Child extends Parent1, Parent2 { }   // <- NOT allowed
+
+class Child extends Parent implements Skill1, Skill2 { }  // one class + many interfaces
 ```
 
-## Lalu, Bahasa Apa yang OOP Murni?
+## 5. Built-in Operators for Primitives
 
-Beberapa bahasa yang dianggap **berorientasi objek murni** antara lain:
+Operations on primitive types use **built-in operators** such as `+`, `-`, and
+`*`, not method calls on objects. In pure OOP languages, even addition is really
+a "message" sent to an object.
+
+```java
+int sum = 3 + 4;     // uses the '+' operator, not 3.add(4)
+```
+
+## So Which Languages Are Pure OOP?
+
+Some languages considered **purely object-oriented** are:
 
 - **Smalltalk**
 - **Ruby**
@@ -89,23 +90,23 @@ Beberapa bahasa yang dianggap **berorientasi objek murni** antara lain:
 - **Self**
 - **Newspeak**
 
-Di bahasa-bahasa ini, bahkan angka `3` pun adalah objek, dan `3 + 4` sebenarnya
-berarti "kirim pesan `+` dengan argumen `4` ke objek `3`".
+In these languages even the number `3` is an object, and `3 + 4` really means
+"send the message `+` with the argument `4` to the object `3`".
 
-## Ringkasan
+## Summary
 
-| Ciri Java | Kenapa Bukan OOP Murni |
+| Java Trait | Why It Is Not Pure OOP |
 |---|---|
-| Tipe primitif (`int`, `boolean`) | Bukan objek |
-| Anggota `static` | Menempel ke class, bukan objek |
-| `for`, `if`, `while` | Konstruksi prosedural |
-| Operator `+`, `-`, `*` | Bukan metode objek |
-| Pewarisan tunggal | Multiple inheritance hanya lewat interface |
+| Primitive types (`int`, `boolean`) | Not objects |
+| `static` members | Belong to the class, not an object |
+| `for`, `if`, `while` | Procedural constructs |
+| `+`, `-`, `*` operators | Not object methods |
+| Single inheritance | Multiple inheritance only through interfaces |
 
-## Kesimpulan
+## Conclusion
 
-Java adalah bahasa yang **sangat berorientasi objek**, tetapi **bukan OOP murni**.
-Ia sengaja menggabungkan OOP dengan elemen prosedural dan tipe primitif demi
-**kinerja** dan **kemudahan penggunaan**.
+Java is a **strongly object-oriented** language, but **not a pure OOP** one. It
+deliberately mixes OOP with procedural elements and primitive types for the sake
+of **performance** and **ease of use**.
 
-Jadi kalau ada yang bertanya "Apakah Java OOP murni?", jawabannya: **tidak**
+So if someone asks "Is Java pure OOP?", the answer is: **no**.

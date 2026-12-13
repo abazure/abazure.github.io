@@ -1,14 +1,14 @@
 +++
 title = "Home"
-description = "Sederet catatan, ide, dan refleksi di tiap langkah kaki."
+description = "Notes, ideas, and reflections from every step along the way."
 +++
 
-# Selamat datang di Abazure.dev
+# Welcome to Abazure.dev
 
-Abazure.dev adalah blog pribadi tempat saya berbagi catatan, pengalaman, dan hasil eksperimen di dunia teknologi.
+Abazure.dev is a personal blog where I share notes, experiences, and the results of my experiments in the world of technology.
 
-Topik yang saya tulis meliputi Linux, Programming, _system administration_, serta berbagai proses *troubleshooting* yang saya temui sehari-hari.
+The topics I write about include Linux, programming, _system administration_, and the various *troubleshooting* sessions I run into day to day.
 
-Sebagian besar tulisan di sini berawal dari rasa penasaran, masalah nyata, atau hal-hal baru yang sedang saya pelajari. Selain sebagai dokumentasi pribadi, saya berharap catatan-catatan ini juga dapat bermanfaat bagi orang lain.
+Most of the writing here starts from curiosity, a real problem, or something new I am learning. Besides serving as my own documentation, I hope these notes are useful to others too.
 
-Selamat membaca dan semoga bermanfaat.
+Happy reading, and I hope you find something helpful.

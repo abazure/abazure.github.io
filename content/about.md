@@ -1,7 +1,7 @@
 +++
 title = "About"
 type = "page"
-description = "Tentang Abazure.dev dan penulisnya."
+description = "About Abazure.dev and its author."
 author = "Roni Ragil Iman Khoirul"
 +++
 
@@ -13,8 +13,8 @@ author = "Roni Ragil Iman Khoirul"
   </div>
 </div>
 
-Saya bekerja sebagai *software engineer* dengan fokus pada **backend development**, khususnya menggunakan **Java**.
+I work as a *software engineer* focused on **backend development**, mainly with **Java**.
 
-Di blog ini, saya membagikan catatan belajar, hasil ngoprek, dan berbagai pengalaman *troubleshooting* yang saya temui sehari-hari.
+On this blog I share my study notes, the results of my tinkering, and the various *troubleshooting* experiences I run into day to day.
 
-Semoga tulisan-tulisan di sini bermanfaat. Selamat membaca!!
+I hope you find the writing here useful. Happy reading!!

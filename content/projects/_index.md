@@ -1,4 +1,4 @@
 +++
 title = "Projects"
-description = "Kumpulan proyek, eksperimen, dan portofolio yang pernah saya kerjakan."
+description = "A collection of projects, experiments, and portfolio work I have done."
 +++

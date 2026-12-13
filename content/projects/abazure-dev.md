@@ -1,19 +1,19 @@
 +++
 title = "Abazure.dev"
-description = "Blog pribadi untuk mencatat hal seputar Linux dan teknologi, dibangun dengan Hugo."
+description = "A personal blog for notes on Linux and technology, built with Hugo."
 repository = "https://github.com/abazure/abazure"
 projectTagName = "linux"
 +++
 
-**Abazure.dev** adalah blog pribadi yang saya bangun menggunakan [Hugo](https://gohugo.io)
-dengan tema Chicago7. Situs ini menjadi tempat saya mendokumentasikan catatan,
-ide, dan tutorial seputar Linux serta administrasi sistem.
+**Abazure.dev** is a personal blog I built with [Hugo](https://gohugo.io) and the
+Chicago7 theme. It is where I document notes, ideas, and tutorials about Linux and
+system administration.
 
-## Teknologi
+## Technology
 
-- **Hugo**: static site generator yang sangat cepat
-- **GitHub Pages**: hosting gratis dengan deploy otomatis
-- **GitHub Actions**: pipeline build dan deploy berkelanjutan
+- **Hugo**: a very fast static site generator
+- **GitHub Pages**: free hosting with automatic deploys
+- **GitHub Actions**: a continuous build and deploy pipeline
 
-Ganti atau tambahkan berkas di `content/projects/` untuk menampilkan
-proyek dan portofolio Anda sendiri di sini.
+Replace or add files in `content/projects/` to showcase your own projects and
+portfolio here.

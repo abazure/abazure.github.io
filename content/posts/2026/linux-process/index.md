@@ -1,75 +1,76 @@
 ---
-title: "Mengenal Apa Itu Proses di Linux"
+title: "Understanding Processes in Linux"
 date: 2026-05-10
 tags: ["linux", "sysadmin"]
 cover: "linux-process.webp"
-description: "Pernah dengar istilah PID ? Memahami cara kerja proses di dalam sistem Linux!"
+description: "Ever heard the term PID? Understand how processes work inside a Linux system!"
+aliases: ["/posts/mengenal-apa-itu-proses-di-linux/"]
 ---
 
-## Pendahuluan
+## Introduction
 
-Di Linux, setiap aplikasi atau perintah yang sedang berjalan disebut sebagai **Proses**. 
+In Linux, every running application or command is called a **Process**.
 
-Sederhananya, jika sebuah program adalah resep masakan yang tertulis di buku, maka proses adalah kegiatan memasaknya di dapur. Tanpa proses, kode program hanyalah tumpukan file mati di dalam harddisk. Memahami cara Linux mengelola proses sangat penting, terutama buat kamu yang ingin belajar administrasi sistem atau sekadar ingin tahu kenapa komputer bisa melakukan banyak hal sekaligus.
+Put simply, if a program is a recipe written in a book, then a process is the act of cooking it in the kitchen. Without processes, program code is just a pile of lifeless files on a hard disk. Understanding how Linux manages processes is very important, especially if you want to learn system administration or just want to know why a computer can do many things at once.
 
-## Apa Itu Proses?
+## What Is a Process?
 
-Secara teknis, **proses adalah instansi dari sebuah program yang sedang dieksekusi**. Di Linux, proses bersifat dinamis; mereka bisa berada dalam berbagai kondisi (*state*) seperti sedang berjalan (*running*), menunggu antrean (*waiting*), atau sedang tidur (*sleeping*) tergantung pada kesibukan sistem.
+Technically, **a process is an instance of a program being executed**. In Linux, processes are dynamic; they can be in various *states* such as *running*, *waiting* in a queue, or *sleeping*, depending on how busy the system is.
 
-### Identitas Sebuah Proses
-Setiap proses yang lahir di Linux diberikan identitas unik agar sistem tidak bingung. Berikut adalah identitas utamanya:
+### A Process's Identity
+Every process born in Linux is given a unique identity so the system does not get confused. These are its main identifiers:
 
-*   **PID (Process ID):** Angka unik untuk setiap proses.
-*   **PPID (Parent Process ID):** ID dari proses "orang tua" yang memicu lahirnya proses tersebut.
-*   **PGID (Process Group ID):** ID kelompok proses tersebut bernaung.
+*   **PID (Process ID):** A unique number for each process.
+*   **PPID (Parent Process ID):** The ID of the "parent" process that gave birth to it.
+*   **PGID (Process Group ID):** The ID of the group the process belongs to.
 
-Selain angka-angka ini, sebuah proses juga membawa "bekal" berupa kode program, data, variabel, hingga hak akses tertentu.
+Besides these numbers, a process also carries "supplies": program code, data, variables, and certain access rights.
 
 ---
 
-## Bagaimana Linux Mengatur Proses?
+## How Does Linux Manage Processes?
 
-Bayangkan CPU adalah seorang koki dan proses adalah pesanan pelanggan. Karena kokinya terbatas tapi pesanannya banyak, Linux harus pintar mengatur jadwal.
+Imagine the CPU is a chef and processes are customer orders. Since chefs are limited but orders are many, Linux has to schedule cleverly.
 
-### 1. Penjadwalan (Scheduling)
-Linux menggunakan sistem **preemptive scheduling**. Artinya, hanya Kernel (inti sistem) yang punya hak penuh untuk memutus sebuah proses yang sedang asyik menggunakan CPU demi memberikan giliran kepada proses lain. Proses tidak bisa saling serobot sendiri!
+### 1. Scheduling
+Linux uses **preemptive scheduling**. This means only the Kernel (the core of the system) has full authority to interrupt a process that is busy using the CPU in order to give another process its turn. Processes cannot just cut in on each other!
 
 ### 2. Context Switching
-Agar kita bisa buka browser sambil dengerin musik, Linux melakukan trik yang disebut *Context Switching*. Sistem akan mengambil "foto" (snapshot) kondisi terakhir sebuah proses, menyimpannya, lalu menjalankan proses lain. Ini terjadi sangat cepat sehingga kita merasa semuanya berjalan bersamaan.
+So that we can browse while listening to music, Linux does a trick called *context switching*. The system takes a "photo" (snapshot) of a process's latest state, saves it, and then runs another process. This happens so fast that everything feels simultaneous.
 
-### 3. Isolasi Proses
-Setiap proses berjalan di ruangnya sendiri (*user space*). Jadi, kalau ada satu aplikasi yang *crash* atau error, dia tidak akan langsung menjatuhkan aplikasi lainnya. Ini yang membuat Linux dikenal sangat stabil.
-
----
-
-## Hak Akses dan Keamanan: setuid
-
-Biasanya, proses akan berjalan dengan izin akses sesuai user yang menjalankannya. Namun, ada fitur unik bernama **setuid**. 
-
-Misalnya saat kamu mengganti password dengan perintah `passwd`. Sebenarnya, file yang menyimpan password bersifat rahasia dan hanya bisa diubah oleh `root`. Dengan *setuid bit*, perintah tersebut bisa berjalan sementara dengan level "Superuser" agar bisa mengupdate file sistem, meskipun dijalankan oleh user biasa.
-
-> **Catatan:** Program dengan *setuid* harus dikelola dengan hati-hati karena bisa menjadi celah keamanan jika dieksploitasi.
+### 3. Process Isolation
+Every process runs in its own space (*user space*). So if one application *crashes* or errors, it will not immediately bring down the others. This is why Linux is known for being very stable.
 
 ---
 
-## Ringkasan Atribut & Perintah
+## Permissions and Security: setuid
 
-Berikut adalah tabel cepat untuk memahami atribut proses dan perintah yang bisa kamu gunakan:
+Normally a process runs with the permissions of the user who started it. However, there is a special feature called **setuid**.
 
-| Komponen | Penjelasan Singkat |
+Take changing your password with the `passwd` command. The file that stores passwords is secret and can only be modified by `root`. With the *setuid bit*, the command can temporarily run at "Superuser" level to update the system file, even when started by a regular user.
+
+> **Note:** *setuid* programs must be handled carefully because they can become a security hole if exploited.
+
+---
+
+## Attribute & Command Summary
+
+Here is a quick table of process attributes and the commands you can use:
+
+| Component | Short Explanation |
 |---|---|
-| **Program** | Kode mentah yang sedang dijalankan |
-| **Context** | Snapshot memori dan register CPU saat ini |
-| **Permissions** | Hak akses (User ID & Group ID) |
-| **Syscall** | Jembatan proses untuk minta izin akses hardware ke Kernel |
+| **Program** | The raw code being run |
+| **Context** | A snapshot of current memory and CPU registers |
+| **Permissions** | Access rights (User ID & Group ID) |
+| **Syscall** | The bridge a process uses to ask the Kernel for hardware access |
 
-### Perintah Berguna untuk Eksplorasi
-Mau coba lihat proses di komputermu sendiri? Coba ketik perintah ini di terminal:
+### Useful Commands for Exploring
+Want to look at the processes on your own computer? Try these commands in a terminal:
 
-*   `ps aux` : Menampilkan seluruh proses yang sedang berjalan secara detail.
-*   `top` atau `htop` : Memonitor proses secara *real-time* (mirip Task Manager).
-*   `pstree` : Melihat silsilah "keluarga" proses dalam format pohon.
+*   `ps aux` : Shows all running processes in detail.
+*   `top` or `htop` : Monitors processes in *real time* (similar to Task Manager).
+*   `pstree` : Shows the process "family tree".
 
-## Kesimpulan
+## Conclusion
 
-Proses adalah fondasi utama bagaimana multitasking bekerja di Linux. Dengan adanya PID untuk identitas, *scheduler* untuk pembagian tugas, dan isolasi proses untuk keamanan, Linux bisa menjalankan ribuan tugas secara efisien tanpa saling tabrakan.
+Processes are the main foundation of how multitasking works in Linux. With PIDs for identity, a *scheduler* for dividing up work, and process isolation for safety, Linux can run thousands of tasks efficiently without them colliding.
