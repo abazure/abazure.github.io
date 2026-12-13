@@ -7,13 +7,13 @@ about Linux, system administration, and technology. Built with
 to GitHub Pages.
 
 - **Live site:** https://abazure.github.io/
-- **Content language:** Bahasa Indonesia (the interface/UI is in English)
+- **Content language:** English
 - **Appearance:** dark theme only
 
 ## Features
 
 - Minimal, retro Chicago7 aesthetic (dark mode by default)
-- Blog posts written in Bahasa Indonesia
+- Blog posts written in English
 - Client-side **search** on the Posts page (matches title, tags, and description)
 - **Projects / portfolio** section with a responsive card layout
 - Tag-based browsing
@@ -38,8 +38,8 @@ sudo pacman -S hugo dart-sass
 Clone the repository **with submodules** (the theme lives in `themes/chicago7`):
 
 ```sh
-git clone --recurse-submodules https://github.com/abazure/abazure.git
-cd abazure
+git clone --recurse-submodules https://github.com/abazure/abazure.github.io.git
+cd abazure.github.io
 ```
 
 If you already cloned without `--recurse-submodules`:
@@ -73,11 +73,11 @@ Posts live under `content/posts/` as
 
 ```toml
 ---
-title: "Judul Tulisan"
+title: "Post Title"
 date: 2026-05-10
 tags: ["linux", "sysadmin"]
 cover: "cover.webp"          # optional, used for social/OG preview
-description: "Ringkasan singkat tulisan."
+description: "Short summary of the post."
 ---
 ```
 
@@ -130,7 +130,7 @@ with a clean title + content layout (no date or post navigation).
 
 This site overrides parts of the Chicago7 theme without modifying the submodule:
 
-- `hugo.toml` — single Indonesian language, English navigation menu, social
+- `hugo.toml` — single English language, navigation menu, social
   links, dark default.
 - `layouts/_default/baseof.html`, `layouts/page/baseof.html` — force
   `data-theme="dark"` and load `custom.css`.

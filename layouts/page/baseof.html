@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="{{ .Site.Language.Lang }}" data-theme="dark">
 <head>
-    <title>{{ .Title }}</title>
+    <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
     {{ partial "head.html" . }}
     {{ with resources.Get "css/custom.css" }}
       {{ with . | minify | fingerprint }}
