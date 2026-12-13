@@ -1,5 +1,6 @@
 ---
 title: "Programming Paradigms Supported by Java"
+toc: true
 date: 2026-06-23
 tags: ["java", "programming"]
 description: "Java is more than just an object-oriented language. Get to know six programming paradigms Java supports, with simple examples."

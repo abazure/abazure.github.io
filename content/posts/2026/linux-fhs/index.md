@@ -31,8 +31,6 @@ Most Linux distributions such as Ubuntu, Debian, Fedora, Arch Linux, and CentOS 
 ## Main Linux Directory Structure
 Here are the important directories commonly found on a Linux system.
 
-![Linux Directory Structure](image.webp)
-
 | Directory | Purpose |
 |---|---|
 | `/` | Root, the top directory of the whole filesystem |

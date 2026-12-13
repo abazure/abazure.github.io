@@ -1,5 +1,6 @@
 ---
 title: "Shallow Copy vs Deep Copy in Java: What Is the Difference?"
+toc: true
 date: 2026-07-07
 tags: ["java", "oop"]
 description: "Copying objects in Java is not as simple as it looks. Learn the difference between shallow and deep copy, with examples and the pitfalls that often cause bugs."

@@ -1,5 +1,6 @@
 ---
 title: "Why Is Composition Preferred Over Inheritance in OOP?"
+toc: true
 date: 2026-06-30
 tags: ["java", "oop"]
 description: "OOP has a famous principle: composition over inheritance. Why is composition often preferred? Let's talk it through in simple terms."

@@ -130,3 +130,9 @@
   opacity: 0.85;
   transform: translateX(0);
 }
+
+/* Footer icons: theme SVGs are dark by default, invisible on the dark theme */
+.footer .social svg,
+.footer .social svg path {
+  fill: currentColor !important;
+}

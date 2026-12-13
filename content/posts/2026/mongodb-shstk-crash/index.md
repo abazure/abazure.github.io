@@ -1,5 +1,6 @@
 ---
 title: "The Story of My MongoDB That Died by Itself After 30 Seconds"
+toc: true
 date: 2026-07-03
 tags: ["mongodb", "podman", "linux", "story"]
 description: "How I traced why a MongoDB 8 container always died after 30 seconds, until I found an unexpected cause down at the CPU level. The fix turned out to be a single line."

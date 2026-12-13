@@ -1,6 +1,7 @@
 baseURL = 'https://abazure.github.io/'
 title = 'Abazure.dev'
 theme = 'chicago7'
+enableRobotsTXT = true
 
 defaultContentLanguage = 'en'
 
@@ -10,6 +11,10 @@ defaultContentLanguage = 'en'
   weight = 1
 
 pagination.pagerSize = 10
+
+# Only tags are used (no categories)
+[taxonomies]
+  tag = 'tags'
 
 [permalinks]
   posts = '/posts/:slug/'

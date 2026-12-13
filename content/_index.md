@@ -1,5 +1,5 @@
 +++
-title = "Home"
+title = "Abazure.dev"
 description = "Notes, ideas, and reflections from every step along the way."
 +++
 
