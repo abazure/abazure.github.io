@@ -18,7 +18,7 @@ pagination.pagerSize = 10
   [markup.goldmark.renderer]
     unsafe = true
   [markup.highlight]
-    style = 'bw'
+    style = 'github-dark'
 
 # ---------------------------------------------------------
 # NAVIGATION MENU
