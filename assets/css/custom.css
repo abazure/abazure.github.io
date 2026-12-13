@@ -191,3 +191,27 @@ nav[aria-label="Table of Contents"] {
   content: "> ";
   opacity: 0.5;
 }
+
+/* Post list: grouped by year, underline on hover only, small tags */
+#post-list h2 {
+  font-size: 1rem;
+  margin: 1.75rem 0 0.75rem;
+}
+
+#post-list a {
+  text-decoration: none;
+}
+
+#post-list a:hover,
+#post-list a:focus-visible {
+  text-decoration: underline;
+}
+
+#post-list [hidden] {
+  display: none;
+}
+
+.post-tags {
+  display: block;
+  color: var(--pico-muted-color);
+}

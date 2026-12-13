@@ -9,12 +9,10 @@ author = "Roni Ragil Iman Khoirul"
   <img class="about-card__avatar" src="/about.jpg" alt="Roni Ragil Iman Khoirul" width="150" height="150">
   <div class="about-card__intro">
     <h2 class="about-card__name">Roni Ragil Iman Khoirul</h2>
-    <p class="about-card__role">Software Developer &middot; Backend 99% &middot; Frontend 1%</p>
+    <p class="about-card__role">Backend Developer &middot; Learning DevOps</p>
   </div>
 </div>
 
-I work as a *software engineer* focused on **backend development**, mainly with **Java**.
+## Altering the alterable.
 
-On this blog I share my study notes, the results of my tinkering, and the various *troubleshooting* experiences I run into day to day.
-
-I hope you find the writing here useful. Happy reading!!
+A backend developer pushing a new boulder called DevOps.

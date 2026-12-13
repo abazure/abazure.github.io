@@ -13,12 +13,22 @@
     <input type="search" id="post-search" placeholder="Search posts..." aria-label="Search posts" autocomplete="off">
     {{ end }}
 
-    <section class="grid posts" id="post-list">
-    {{ range .Paginator.Pages }}
-        <time datetime="{{ .Date.Format "2006-01-02" }}" class="meta">{{ .Date.Format "Jan 02, 2006" }}</time>
-        <a href="{{ .RelPermalink }}" data-search="{{ lower (printf "%s %s %s" .Title (delimit .Params.tags " ") .Description) }}">{{ .Title }}</a>
-    {{end}}
-    </section>
+    <div id="post-list">
+    {{ range .Paginator.Pages.GroupByDate "2006" }}
+      <section class="year">
+        <h2>{{ .Key }}</h2>
+        <div class="grid posts">
+        {{ range .Pages }}
+          <time datetime="{{ .Date.Format "2006-01-02" }}" class="meta">{{ .Date.Format "Jan 02" }}</time>
+          <div>
+            <a href="{{ .RelPermalink }}" data-search="{{ lower (printf "%s %s %s" .Title (delimit (.Params.tags | default slice) " ") .Description) }}">{{ .Title }}</a>
+            {{ with .Params.tags }}<small class="post-tags">{{ range . }}#{{ . }} {{ end }}</small>{{ end }}
+          </div>
+        {{ end }}
+        </div>
+      </section>
+    {{ end }}
+    </div>
 
     {{ if eq .Kind "section" }}
     <p id="post-search-empty" class="meta" hidden>No posts found.</p>
@@ -39,12 +49,14 @@
   input.addEventListener('input', function () {
     var q = input.value.trim().toLowerCase();
     var visible = 0;
-    links.forEach(function (a) {
+      links.forEach(function (a) {
       var match = !q || a.getAttribute('data-search').indexOf(q) !== -1;
-      a.style.display = match ? '' : 'none';
-      var time = a.previousElementSibling;
-      if (time && time.tagName === 'TIME') { time.style.display = match ? '' : 'none'; }
+      var row = a.parentElement;
+      row.hidden = row.previousElementSibling.hidden = !match;
       if (match) visible++;
+    });
+    list.querySelectorAll('.year').forEach(function (m) {
+      m.hidden = !m.querySelector('time:not([hidden])');
     });
     if (empty) empty.hidden = visible !== 0;
   });
