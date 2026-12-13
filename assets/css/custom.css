@@ -137,23 +137,57 @@
   fill: currentColor !important;
 }
 
-/* Table of contents: the theme lays out every <nav> horizontally, stack this one */
-#TableOfContents,
+/* Table of contents as a small retro window.
+   The theme lays out every <nav> horizontally, so stack this one. */
+nav[aria-label="Table of Contents"] {
+  display: block;
+  margin: 1.5rem 0 2rem;
+}
+
+#TableOfContents {
+  padding: 0;
+  margin: 0;
+  display: inline-block;
+  min-width: min(20rem, 100%);
+  max-width: 100%;
+  border: 1px solid var(--pico-color);
+  border-radius: 4px;
+  box-shadow: 3px 3px 0 #000;
+}
+
+#TableOfContents::before {
+  content: "Contents";
+  display: block;
+  padding: 0.25rem 0.9rem;
+  background: var(--pico-color);
+  color: var(--pico-background-color);
+  font-weight: bold;
+}
+
 #TableOfContents ul,
 #TableOfContents li {
   display: block;
-}
-
-#TableOfContents ul {
   margin: 0;
   padding: 0;
+  list-style: none;
+}
+
+#TableOfContents > ul {
+  padding: 0.6rem 0.9rem;
 }
 
 #TableOfContents ul ul {
   padding-left: 1.5rem;
 }
 
-#TableOfContents li {
-  padding: 0.15rem 0;
-  list-style: none;
+#TableOfContents a {
+  display: block;
+  margin: 0;
+  padding: 0.1rem 0;
+  font-size: 0.9rem;
+}
+
+#TableOfContents a::before {
+  content: "> ";
+  opacity: 0.5;
 }
