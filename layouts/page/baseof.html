@@ -1,8 +1,9 @@
 <!DOCTYPE html>
 <html lang="{{ .Site.Language.Lang }}" data-theme="dark">
 <head>
-    <title>{{ if .IsHome }}{{ .Site.Title }}{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
+    <title>{{ if .IsHome }}{{ .Site.Title }}: Notes on Linux, Java, and DevOps{{ else }}{{ .Title }} | {{ .Site.Title }}{{ end }}</title>
     {{ partial "head.html" . }}
+    {{ partial "jsonld.html" . }}
     {{ with resources.Get "css/custom.css" }}
       {{ with . | minify | fingerprint }}
       <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
